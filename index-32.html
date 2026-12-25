@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Comte de Monte-Cristo – Les mots</title>
+<style>
+:root{--n:#1f3a5f;--r:#a3262a;--g:#2f6e3b;--p:#f7f1e1;--l:#c9d1db}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.45 Calibri,"Segoe UI",Roboto,sans-serif;color:#222;background:#fbfaf6}
+header{background:linear-gradient(#0e1a33,#3d5478);color:#fff;padding:20px 16px}
+header h1{font:bold 25px/1.2 Georgia,serif;margin:0}
+header p{margin:4px 0 0;opacity:.9}
+main{max-width:720px;margin:0 auto;padding:14px 16px 40px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+button{font:inherit;min-height:44px;padding:8px 14px;border:1.5px solid var(--n);border-radius:9px;background:#fff;color:var(--n);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #e0a92e;outline-offset:2px}
+button[aria-pressed=true]{background:var(--n);color:#fff}
+#modes button{border-color:var(--r);color:var(--r)}
+#modes button[aria-pressed=true]{background:var(--r);color:#fff}
+h2{font:bold 21px Georgia,serif;color:var(--n);margin:6px 0 10px}
+#box{background:#fff;border:1px solid var(--l);border-radius:12px;padding:18px;min-height:250px}
+.card{width:100%;min-height:140px;font-size:27px;background:var(--p);border-color:#c9b27a}
+.q{font-size:21px;margin:6px 0 14px}
+.opt{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt button{text-align:left}
+.ok{background:#e1f0e3!important;border-color:var(--g)!important;color:var(--g)!important}
+.no{background:#fbe6e6!important;border-color:var(--r)!important;color:var(--r)!important}
+input{font:inherit;font-size:21px;width:100%;padding:9px;border:1.5px solid var(--n);border-radius:9px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acc button{padding:4px 12px}
+#fb{min-height:28px;margin:12px 0 0;font-weight:bold}
+.de{color:#555b66;font-size:15px}
+footer{text-align:center;color:#555b66;font-size:14px;padding:0 16px 24px}
+</style>
+</head>
+<body>
+<header><h1>Le Comte de Monte-Cristo</h1><p>Les mots de l’histoire</p></header>
+<main>
+<nav id="sets" aria-label="Thèmes"></nav>
+<h2 id="titre"></h2>
+<nav id="modes" aria-label="Exercices"></nav>
+<div id="box"></div>
+</main>
+<footer>Ulrich Schmalz, StD</footer>
+<script>
+const D={"s3":{"t":"Le bateau et la famille","s":"Séance 3","w":[["le marin","der Seemann","Edmond est ___ : il travaille sur un bateau.","marin"],
+["le navire","das Schiff (Meer)","Le Pharaon est un grand ___ .","navire"],
+["le capitaine","der Kapitän","Le chef du bateau, c'est le ___ .","capitaine"],
+["l'armateur","der Reeder, Schiffseigner","Le bateau est à Morrel : c'est l'___ .","armateur"],
+["l'équipage","die Mannschaft (Schiff)","Tous les marins du bateau, c'est l'___ .","équipage"],
+["les fiançailles","die Verlobung","On fait la fête avant le mariage : ce sont les ___ .","fiançailles"],
+["jaloux","eifersüchtig, neidisch","Danglars est ___ : il veut la place d'Edmond.","jaloux"],
+["la haine","der Hass","Le contraire de l'amour, c'est la ___ .","haine"]]},
+"s4":{"t":"Le complot et la justice","s":"Séances 4-5","w":[["le complot","die Verschwörung","Danglars et Fernand préparent un plan secret : un ___ .","complot"],
+["trahir","verraten","Faire du mal à un ami en secret, c'est ___ cet ami.","trahir"],
+["dénoncer","anzeigen, denunzieren","Danglars écrit une lettre pour ___ Edmond.","dénoncer"],
+["accuser","beschuldigen","« C'est lui ! » Danglars veut ___ Edmond.","accuser"],
+["innocent","unschuldig","Edmond n'a rien fait : il est ___ .","innocent"],
+["coupable","schuldig","Danglars a fait quelque chose de mal : il est ___ .","coupable"],
+["la preuve","der Beweis","La lettre montre la vérité : c'est une ___ .","preuve"],
+["le procureur","der Staatsanwalt","Au tribunal, Villefort accuse les criminels : il est ___ .","procureur"],
+["arrêter","verhaften","Les soldats viennent pour ___ Edmond.","arrêter"]]},
+"s6":{"t":"La prison et l'évasion","s":"Séances 6-8","w":[["la cellule","die Zelle","Au château d'If, Edmond est seul dans sa ___ .","cellule"],
+["le prisonnier","der Gefangene","Edmond est en prison : c'est un ___ .","prisonnier"],
+["le gardien","der Wärter","Le ___ ferme la porte de la prison.","gardien"],
+["creuser","graben","Faria utilise un outil pour ___ un tunnel.","creuser"],
+["s'évader","ausbrechen, fliehen","Sortir de prison en secret, c'est ___ .","s'évader"],
+["le désespoir","die Verzweiflung","Edmond n'espère plus : c'est le ___ .","désespoir"],
+["enseigner","unterrichten, lehren","Faria va ___ les maths et les langues à Edmond.","enseigner"],
+["le savant","der Gelehrte","Faria sait beaucoup de choses : c'est un ___ .","savant"],
+["la liberté","die Freiheit","Le contraire de la prison, c'est la ___ .","liberté"]]},
+"s9":{"t":"Le trésor","s":"Séance 9","w":[["le trésor","der Schatz","De l'or et des bijoux cachés : c'est un ___ .","trésor"],
+["la grotte","die Höhle","Sur l'île, Edmond entre dans une ___ sombre.","grotte"],
+["le coffre","die Truhe","L'or est dans un grand ___ fermé.","coffre"],
+["se déguiser","sich verkleiden","Mettre d'autres vêtements pour jouer un rôle, c'est ___ .","se déguiser"],
+["reconnaître","(wieder)erkennen","Les ennemis voient le comte, mais ils ne peuvent pas le ___ .","reconnaître"],
+["la clé","der Schlüssel","Pour ouvrir la porte, il faut une ___ .","clé"],
+["l'île","die Insel","Monte-Cristo est une petite ___ dans la mer.","île"]]},
+"s10":{"t":"La vengeance et le pardon","s":"Séances 10-12","w":[["se venger","sich rächen","Edmond veut faire du mal à ses ennemis : il veut ___ .","se venger"],
+["punir","bestrafen","Le comte veut ___ les coupables.","punir"],
+["pardonner","verzeihen","« Ce n'est plus grave. » À la fin, le comte veut ___ à Danglars.","pardonner"],
+["la justice","die Justiz, die Gerechtigkeit","Les juges et les lois, c'est la ___ .","justice"],
+["ruiné","ruiniert","Danglars n'a plus d'argent : il est ___ .","ruiné"],
+["l'honneur","die Ehre","Les gens ne respectent plus Fernand : il perd son ___ .","honneur"],
+["la pitié","das Mitleid","Mercédès pleure. Le comte est triste pour elle : il a ___ d'elle.","pitié"],
+["regretter","bereuen","Caderousse n'a rien fait pour Edmond. Il va le ___ .","regretter"],
+["l'espoir","die Hoffnung","Demain, ça va aller mieux : c'est l'___ .","espoir"]]}};
+const M={c:'Cartes',q:'Quiz',e:'Écrire',p:'Phrases'};
+let set='s3',mode='c',list=[],i=0,pts=0,miss=[];
+const $=x=>document.getElementById(x);
+const mix=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+const all=()=>Object.values(D).flatMap(d=>d.w);
+const words=()=>set==='mix'?all():D[set].w;
+const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+const norm=s=>s.toLowerCase().replace(/[’`´]/g,"'").replace(/\s+/g,' ').trim();
+const plain=s=>norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const typo=s=>s.replace(/'/g,'’').replace(/ ([.?!:])/g,(m,c)=>c==='.'?'.':'\u00a0'+c);
+function voix(){return window.speechSynthesis?speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang)):null}
+function son(t){const v=voix();if(!v)return'';return el('button',{textContent:'🔊 Écouter',onclick(){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.85;speechSynthesis.speak(u)}})}
+function menu(){
+ $('sets').replaceChildren(...Object.entries(D).map(([k,d])=>b(d.s,k)),b('Tout','mix'));
+ function b(t,k){const e=el('button',{textContent:t,onclick(){location.hash=k}});e.setAttribute('aria-pressed',k===set);return e}
+ $('modes').replaceChildren(...Object.entries(M).map(([k,t])=>{const e=el('button',{textContent:t,onclick(){mode=k;start()}});e.setAttribute('aria-pressed',k===mode);return e}));
+ $('titre').textContent=set==='mix'?'Le grand mélange':D[set].t;
+}
+function start(w){list=mix(w||words());if(!w&&set==='mix')list=list.slice(0,15);i=0;pts=0;miss=[];menu();show()}
+function show(){
+ const B=$('box');
+ if(i>=list.length)return fin();
+ const [fr,de,ph,rep]=list[i],n=el('p',{className:'de',textContent:(i+1)+' / '+list.length+(mode==='c'?'':'   ·   Points : '+pts)});
+ const fb=el('p',{id:'fb'});fb.setAttribute('role','status');
+ const next=el('button',{textContent:'Suivant →',onclick(){i++;show()}});
+ const juge=(ok,sol)=>{if(ok)pts++;else miss.push(list[i]);fb.textContent=ok?'✓ Bravo !':'✗ La réponse : '+typo(sol);fb.style.color=ok?'var(--g)':'var(--r)';B.append(el('div',{className:'row'},next,son(sol)));next.focus()};
+ if(mode==='c'){
+  let v=0;const c=el('button',{className:'card',textContent:typo(fr),onclick(){v^=1;c.textContent=v?de:typo(fr)}});
+  B.replaceChildren(n,c,el('p',{className:'de',textContent:'Touche la carte : tu vois le mot allemand.'}),el('div',{className:'row'},son(fr),el('button',{textContent:'Encore une fois',onclick(){list.push(list[i]);i++;show()}}),el('button',{textContent:'Je sais ✓',onclick(){i++;show()}})));
+  return}
+ if(mode==='e'){
+  const f=el('input',{autocomplete:'off',autocapitalize:'off',spellcheck:false});f.setAttribute('aria-label','Ta réponse');
+  let done=0;const go=()=>{if(done||!f.value.trim())return;done=1;f.readOnly=true;ok.remove();const r=norm(f.value),a=norm(fr);juge(r===a,fr);
+   if(r!==a){if(plain(r)===plain(a))fb.textContent='Presque ! Attention aux accents : '+typo(fr);else if(a.replace(/^(les? |la |l')/,'')===r)fb.textContent='Presque ! N’oublie pas l’article : '+typo(fr)}};
+  f.onkeydown=e=>{if(e.key==='Enter'&&!done){e.preventDefault();go()}};
+  const ok=el('button',{textContent:'Vérifier',onclick:go});
+  const acc=el('div',{className:'row acc'},...'éèêàâçîôû’'.split('').map(c=>el('button',{textContent:c,onclick(){f.setRangeText(c,f.selectionStart,f.selectionEnd,'end');f.focus()}})));
+  B.replaceChildren(n,el('p',{className:'q',textContent:de}),el('p',{className:'de',textContent:'Écris le mot français. Avec un nom : écris aussi l’article.'}),f,acc,el('div',{className:'row'},ok),fb);f.focus();return}
+ const key=mode==='q'?0:3,sol=list[i][key];
+ const pool=mix(words().filter(w=>w[key]!==sol)).slice(0,3).map(w=>w[key]);
+ const o=el('div',{className:'opt'},...mix([sol,...pool]).map(t=>{const x=el('button',{textContent:typo(t),onclick(){[...o.children].forEach(y=>{y.disabled=true;if(y.dataset.v===sol)y.className='ok'});if(t!==sol)x.className='no';juge(t===sol,mode==='p'?ph.replace('___',rep):fr)}});x.dataset.v=t;return x}));
+ B.replaceChildren(n,el('p',{className:'q',textContent:mode==='q'?de:typo(ph).replace('___','______')}),o,fb);
+}
+function fin(){
+ const B=$('box'),t=mode==='c'?'Bravo ! Tu as vu toutes les cartes.':'Résultat : '+pts+' / '+list.length;
+ const m=mode==='c'?'':pts===list.length?'Parfait ! 🍀':pts>=list.length*.7?'Très bien ! 🍀':'Continue, tu vas y arriver ! 🍀';
+ const r=el('div',{className:'row'},el('button',{textContent:'Recommencer',onclick(){start()}}));
+ if(miss.length){const e=miss.slice();r.append(el('button',{textContent:'Répéter mes erreurs ('+e.length+')',onclick(){start(e)}}))}
+ B.replaceChildren(el('p',{className:'q',textContent:t}),el('p',{textContent:m}),...(miss.length?[el('ul',{},...miss.map(w=>el('li',{textContent:typo(w[0])+' = '+w[1]})))]:[]),r);
+}
+function route(){const h=location.hash.slice(1);set=D[h]||h==='mix'?h:'s3';start()}
+addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
